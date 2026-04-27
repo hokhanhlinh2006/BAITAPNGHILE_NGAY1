@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Todo App</title>
+</head>
+<body>
+
+<h2>Danh sách công việc</h2>
+
+<table border="1">
+    <tr>
+        <th>Nội dung</th>
+        <th>Ngày</th>
+        <th>Trạng thái</th>
+        <th>Ưu tiên</th>
+    </tr>
+
+    <tr th:each="t : ${todos}">
+        <td th:text="${t.content}"></td>
+        <td th:text="${t.dueDate}"></td>
+        <td th:text="${t.status}"></td>
+        <td th:text="${t.priority}"></td>
+    </tr>
+</table>
+
+<hr>
+
+<h2>Thêm công việc</h2>
+
+<form th:action="@{/add}" method="post" th:object="${todo}">
+
+    <input type="text" th:field="*{content}" placeholder="Nội dung">
+    <p th:errors="*{content}"></p>
+
+    <input type="date" th:field="*{dueDate}">
+    <p th:errors="*{dueDate}"></p>
+
+    <select th:field="*{status}">
+        <option value="PENDING">PENDING</option>
+        <option value="DONE">DONE</option>
+    </select>
+
+    <select th:field="*{priority}">
+        <option value="HIGH">HIGH</option>
+        <option value="MEDIUM">MEDIUM</option>
+        <option value="LOW">LOW</option>
+    </select>
+
+    <br><br>
+    <button type="submit">Thêm</button>
+</form>
+
+</body>
+</html>
